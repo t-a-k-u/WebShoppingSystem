@@ -1,7 +1,7 @@
 
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -17,34 +17,35 @@ public class CartAction extends Action {
 		// TODO 自動生成されたメソッド・スタブ
 		HttpSession session = request.getSession(true);
 
-		List<Cart> cart = (List<Cart>) session.getAttribute("cart");
-		Integer total = (Integer) session.getAttribute("total");
+		Map<String,Cart> cart = (Map<String,Cart>) session.getAttribute("cart");
 		if(cart == null) {
-			cart = new ArrayList<>();
+			cart = new HashMap<>();
 			session.setAttribute("cart", cart);
 		}
 
-		if(total == null){
-			total = 0;
-		}
-
+		String prod_id = request.getParameter("prod_id");
 		String prod_name = request.getParameter("prod_name");
 		Integer prod_price = Integer.parseInt(request.getParameter("prod_price"));
 		Integer prod_number = Integer.parseInt(request.getParameter("number"));
 		Integer prod_total = prod_price * prod_number;
 
-		total = total + prod_total;
-
 		Cart bean = new Cart();
-		bean.setName(prod_name);
-		bean.setPrice(prod_price);
-		bean.setNumber(prod_number);
-		bean.setTotal(prod_total);
+		Cart value = cart.get(prod_id);
+		if(value != null){
+			Integer price = value.getPrice();
+			Integer new_total = price * prod_number;
+			value.setNumber(prod_number);
+			value.setTotal(new_total);
+			cart.put(prod_id, value);
+		} else {
+			bean.setName(prod_name);
+			bean.setPrice(prod_price);
+			bean.setNumber(prod_number);
+			bean.setTotal(prod_total);
+			cart.put(prod_id, bean);
+		}
 
 
-
-		cart.add(bean);
-		session.setAttribute("total", total);
 
 		response.setContentType("application/json; charset=UTF-8");
 		response.getWriter().write("{\"success\":true}");

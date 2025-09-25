@@ -45,5 +45,6 @@
 	    </table>
 	    <input type="submit" value="購入">
 	</form>
+	<a href="checkout.jsp">戻る</a>
 </body>
 </html>

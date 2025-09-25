@@ -16,7 +16,8 @@
     <button type="submit" name="category_id" value="6">調味料</button>
     <button type="submit" name="category_id" value="7">惣菜</button>
 </form>
-<a href="checkout.jsp">カートを見る</a>
+<a href="Checkout.action">カートを見る</a>
+<a href="Logout.action">ログアウト</a>
 
 </body>
 </html>

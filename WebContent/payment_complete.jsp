@@ -7,6 +7,7 @@
 <title>Insert title here</title>
 </head>
 <body>
-ここで支払いだよ
+<h1>支払い完了！！</h1>
+<a href="menu.jsp">メニューへ</a>
 </body>
 </html>

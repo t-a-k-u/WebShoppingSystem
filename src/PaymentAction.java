@@ -21,7 +21,7 @@ public class PaymentAction extends Action {
 		}
 
 
-		return "payment.jsp";
+		return "payment_comfirm.jsp";
 	}
 
 }

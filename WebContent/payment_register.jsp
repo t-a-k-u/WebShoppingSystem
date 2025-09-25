@@ -26,6 +26,12 @@
 	        <tr>
 	            <th>カード会社</th>
 	            <td>
+	            	<div>
+					  <label><input type="radio" name="card_company" value="Visa" id="visa"> Visa</label>
+					  <label><input type="radio" name="card_company" value="MasterCard" id="master"> MasterCard</label>
+					  <label><input type="radio" name="card_company" value="Amex" id="amex"> American Express</label>
+					  <label><input type="radio" name="card_company" value="JCB" id="jcb"> JCB</label>
+					</div>
 	                <select id="card_company" name="card_company" required>
 	                  <option value="">-- 選択してください --</option>
 	                  <option value="visa">VISA</option>
@@ -37,7 +43,7 @@
 	        <tr>
 	            <th>カード番号</th>
 	            <td><input type="text" id="cardNumber" name="cardNumber"
-	       			placeholder="例: 1234567890123456" maxlength="16" required>
+	       			placeholder="例: 1234 5678 9012 3456" maxlength="19"  oninput = "formatNumber(this)" required>
 				</td>
 	        </tr>
 	        <tr>
@@ -67,5 +73,23 @@
 	    </table>
 	    <input type="submit" value="登録">
 	</form>
+	<a href="checkout.jsp">戻る</a>
+
+<script>
+function formatNumber(input) {
+	// 空白をなくす
+	let value = input.value.split(" ").join("");
+
+	let formatted = "";
+	for(let i=0;i < value.length;i++){
+		if(i > 0 && i % 4 == 0){
+			formatted += " ";
+		}
+		formatted += value[i];
+	}
+	input.value = formatted;
+}
+
+</script>
 </body>
 </html>
