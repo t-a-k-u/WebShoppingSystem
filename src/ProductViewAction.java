@@ -25,7 +25,7 @@ public class ProductViewAction extends Action {
 		request.setAttribute("corner_name", corner_name);
 		System.out.println(corner_name);
 
-		return "prod_view.jsp";
+		return "menu.jsp";
 	}
 
 }
