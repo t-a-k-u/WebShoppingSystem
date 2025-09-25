@@ -22,7 +22,7 @@ public class ProductViewAction extends Action {
 		prodList = dao.select(category_id);
 		request.setAttribute("prodList", prodList);
 
-		return "prod_view.jsp";
+		return "menu.jsp";
 	}
 
 }

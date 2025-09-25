@@ -75,9 +75,9 @@
 		.then(res => res.json())
 		.then(data => {
 			if (data.success) {
-				showToast("「"+ prod_name + "」をカートに追加しました")
+				//showToast("「"+ prod_name + "」をカートに追加しました")
 			} else {
-				showToast("追加に失敗しました");
+				//showToast("追加に失敗しました");
 			}
 		})
 		.catch(err => {
