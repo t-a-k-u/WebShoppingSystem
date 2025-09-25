@@ -229,10 +229,10 @@ body {
 }
 .prod_item {
     margin-right: 3px;
-    margin-bottom: 10px;
     width: 24%;
     background-color: #FAFAFA;
     filter: blur(0);
+    margin-bottom: 5px;
 }
 .prod_img > img {
     width: 100%;
@@ -271,7 +271,8 @@ body {
     margin: auto;
     height: 30px;
     border-radius: 15px;
-    margin-top: 30px;
+    margin-top: 25px;
+    margin-bottom: 10px;
     width: 80%;
     background-color: #ffd500;
     border: solid #ffd500 3.3px;
@@ -337,6 +338,7 @@ body {
     cursor: pointer;
     font-size: 13px;
 }
+
 	#toast {
 	  visibility: hidden;
 	  min-width: 200px;
