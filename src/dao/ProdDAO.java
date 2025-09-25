@@ -31,4 +31,18 @@ public class ProdDAO extends DAO {
 		con.close();
 		return prodList;
 	}
+
+	public String corner(String category_id) throws Exception{
+		Connection con = getConnection();
+		String corner_name = null;
+		PreparedStatement st = con.prepareStatement("SELECT NAME FROM CORNER WHERE ID = ?");
+		st.setString(1, category_id);
+		ResultSet rs = st.executeQuery();
+		while(rs.next()){
+			corner_name = rs.getString("NAME");
+		}
+		st.close();
+		con.close();
+		return corner_name;
+	}
 }

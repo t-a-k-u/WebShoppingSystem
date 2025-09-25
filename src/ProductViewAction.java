@@ -20,7 +20,10 @@ public class ProductViewAction extends Action {
 		List<Prod> prodList = new ArrayList<>();
 		ProdDAO dao = new ProdDAO();
 		prodList = dao.select(category_id);
+		String corner_name = dao.corner(category_id);
 		request.setAttribute("prodList", prodList);
+		request.setAttribute("corner_name", corner_name);
+		System.out.println(corner_name);
 
 		return "prod_view.jsp";
 	}

@@ -37,7 +37,7 @@
 	        <tr>
 	            <th>カード番号</th>
 	            <td><input type="text" id="cardNumber" name="cardNumber"
-	       			placeholder="例: 1234 5678 9012 3456" maxlength="19" required>
+	       			placeholder="例: 1234567890123456" maxlength="16" required>
 				</td>
 	        </tr>
 	        <tr>
@@ -54,7 +54,7 @@
 	        </tr>
 	        <tr>
 	            <th>送付先郵便番号</th>
-	            <td><input type="text" value="${ sessionScope.user.postcode }" id="postcode" name="postcode" placeholder="例:123-4567" required></td>
+	            <td><input type="text" value="${ sessionScope.user.postcode }" id="postcode" name="postcode" placeholder="例:1234567" required></td>
 	        </tr>
 	        <tr>
 	            <th>送付先住所</th>
