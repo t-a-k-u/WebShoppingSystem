@@ -3,6 +3,7 @@
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import bean.User;
 import dao.CustomerDAO;
 import tool.Action;
 
@@ -26,8 +27,19 @@ public class PaymentRegisterAction extends Action {
         	dao.Update(id, password, name, card_company, card_number, card_holder, card_expiration, postcode, address, tel);
         } catch(Exception e){
         	return "error.jsp";
-
         }
+
+        User user = new User();
+        user.setName(name);
+        user.setCardCompany(card_company);
+        user.setCardNumber(card_number);
+        user.setCardHolder(card_holder);
+        user.setCardExpiration(card_expiration);
+        user.setPostcode(postcode);
+        user.setAddress(address);
+        user.setTel(tel);
+
+        request.getSession().setAttribute("user", user);
 		return "payment_comfirm.jsp";
 	}
 

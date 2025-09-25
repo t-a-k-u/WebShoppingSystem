@@ -32,6 +32,7 @@
 </head>
 <body>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+  <h1>${ corner_name }</h1>
   <table>
     <tr>
       <th>商品名</th>
