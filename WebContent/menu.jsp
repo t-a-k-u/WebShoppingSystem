@@ -57,7 +57,7 @@
         <div class="left_content"></div>
         <div class="right_conten">
             <div class="category_title">
-                <h1>果物</h1>
+                <h1>${ corner_name }</h1>
                 <p>ニューリリース・予約商品は こちらでチェック 。予約対象商品はお急ぎ便で 発売日前日・発売日にお届け 。売れ筋ランキングは こちらでチェック 。</p>
             </div>
             <div class="prod_container">
